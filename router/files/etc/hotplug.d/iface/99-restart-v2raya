@@ -1,0 +1,30 @@
+#!/bin/sh
+# Auto-restart v2rayA on WAN ifup / IP address change
+
+[ "$INTERFACE" = "wan" ] || exit 0
+
+case "$ACTION" in
+    ifup)
+        SHOULD_RUN=1
+        ;;
+    ifupdate)
+        [ -n "$IFUPDATE_ADDRESSES" ] && SHOULD_RUN=1 || SHOULD_RUN=0
+        ;;
+    *)
+        SHOULD_RUN=0
+        ;;
+esac
+
+[ "$SHOULD_RUN" -eq 1 ] || exit 0
+
+STAMP_FILE="/tmp/vpn-watchdog/last_hotplug_ts"
+mkdir -p /tmp/vpn-watchdog
+NOW=$(date +%s)
+LAST=$(cat "$STAMP_FILE" 2>/dev/null || echo 0)
+[ $((NOW - LAST)) -lt 20 ] && exit 0
+echo "$NOW" > "$STAMP_FILE"
+
+(
+    sleep 3
+    /usr/bin/vpn-watchdog.sh --restart "Событие WAN ($ACTION): смена/поднятие IP" >/dev/null 2>&1
+) &

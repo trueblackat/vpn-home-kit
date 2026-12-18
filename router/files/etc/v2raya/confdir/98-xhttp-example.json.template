@@ -1,0 +1,43 @@
+{
+  "outbounds": [
+    {
+      "tag": "proxy",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "YOUR_VPN_DOMAIN",
+            "port": 2053,
+            "users": [
+              {
+                "id": "YOUR_CLIENT_UUID",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "YOUR_VPN_DOMAIN",
+          "fingerprint": "chrome",
+          "alpn": ["h2"]
+        },
+        "xhttpSettings": {
+          "path": "/YOUR_XHTTP_PATH",
+          "mode": "packet-up",
+          "xmux": {
+            "maxConcurrency": "16-32",
+            "maxConnections": 0,
+            "cMaxReuseTimes": 0
+          }
+        },
+        "sockopt": {
+          "mark": 128
+        }
+      }
+    }
+  ]
+}

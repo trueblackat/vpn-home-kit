@@ -1,0 +1,29 @@
+{
+  "dns": {
+    "hosts": {
+      "courier.push.apple.com": ["1-courier.push.apple.com"]
+    },
+    "servers": [
+      {"address": "77.88.8.8", "port": 53},
+      {"address": "1.1.1.1", "port": 53},
+      {"address": "8.8.8.8", "port": 53}
+    ],
+    "tag": "dns"
+  },
+  "outbounds": [
+    {
+      "tag": "dns-out",
+      "protocol": "dns",
+      "settings": {
+        "port": 53,
+        "address": "77.88.8.8",
+        "network": "udp"
+      },
+      "streamSettings": {
+        "sockopt": {
+          "mark": 128
+        }
+      }
+    }
+  ]
+}

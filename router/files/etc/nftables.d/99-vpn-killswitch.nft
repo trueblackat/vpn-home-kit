@@ -1,0 +1,8 @@
+# VPN Kill Switch (LAN -> WAN bypass protection)
+# While v2rayA TPROXY is active, all LAN TCP/UDP traffic is handled locally by xray
+# and leaves via OUTPUT (never touching forward). If v2rayA stops, crashes, or restarts,
+# this rule prevents ANY LAN TCP/UDP packet (IPv4/IPv6) from leaking directly to WAN.
+chain vpn_killswitch_forward {
+    type filter hook forward priority -1; policy accept;
+    iifname "br-lan" oifname { "wan", "pppoe-wan", "wan6" } meta l4proto { tcp, udp } counter reject comment "VPN Kill Switch: block direct LAN->WAN bypass"
+}

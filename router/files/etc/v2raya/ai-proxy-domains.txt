@@ -1,0 +1,60 @@
+# Expanded AI / Dev / Telemetry proxy list
+# Managed by /usr/bin/v2raya-ai-hook.sh (v2rayA core_hook pre-start)
+# Geosite bundles (from /usr/share/v2ray/geosite.dat):
+geosite:google
+geosite:anthropic
+geosite:openai
+geosite:github
+
+# Google / DeepMind / Cloud Code / Firebase
+domain:deepmind.google
+domain:deepmind.com
+domain:ai.dev
+domain:google.dev
+domain:withgoogle.com
+domain:gvt1.com
+domain:gvt2.com
+domain:pki.goog
+domain:run.app
+domain:web.app
+domain:firebaseapp.com
+domain:firebaseio.com
+domain:cloudfunctions.net
+
+# Anthropic / Claude
+domain:claude.ai
+domain:claude.com
+domain:claudeusercontent.com
+domain:anthropic.com
+
+# OpenAI / ChatGPT
+domain:openai.com
+domain:chatgpt.com
+domain:oaistatic.com
+domain:oaiusercontent.com
+domain:sora.com
+
+# Cursor / Dev AI
+domain:cursor.com
+domain:cursor.sh
+domain:cursor-cdn.com
+domain:perplexity.ai
+domain:mistral.ai
+domain:x.ai
+domain:grok.com
+domain:huggingface.co
+domain:hf.co
+domain:vercel.com
+domain:vercel.app
+domain:npmjs.org
+domain:npmjs.com
+
+# Telemetry / Auth / Captcha used by AI apps
+domain:statsigapi.net
+domain:statsig.com
+domain:featuregates.org
+domain:sentry.io
+domain:auth0.com
+domain:intercom.io
+domain:intercomcdn.com
+domain:hcaptcha.com

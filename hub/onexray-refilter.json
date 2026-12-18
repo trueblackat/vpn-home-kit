@@ -1,0 +1,102 @@
+{
+  "name": "Family Re:filter",
+  "outbounds": [
+    {}
+  ],
+  "dns": {
+    "servers": [
+      {
+        "tag": "app-dns-direct",
+        "address": "77.88.8.8"
+      }
+    ]
+  },
+  "geodata": {
+    "assets": [
+      {
+        "file": "refilter-geosite.dat",
+        "url": "https://github.com/1andrevich/Re-filter-lists/releases/latest/download/geosite.dat"
+      },
+      {
+        "file": "refilter-geoip.dat",
+        "url": "https://github.com/1andrevich/Re-filter-lists/releases/latest/download/geoip.dat"
+      }
+    ]
+  },
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "rules": [
+      {
+        "ruleTag": "Private IPs",
+        "ip": [
+          "geoip:PRIVATE"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ruleTag": "RU direct domains",
+        "domain": [
+          "domain:yandex.net",
+          "domain:yandex.ru",
+          "domain:yandexcloud.net",
+          "domain:yandex.cloud",
+          "domain:yastatic.net",
+          "domain:max.ru",
+          "domain:rutube.ru",
+          "domain:vkvideo.ru",
+          "domain:rt.ru",
+          "domain:ra.cloud.rt.ru"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ruleTag": "RU direct IPs",
+        "ip": [
+          "84.201.128.0/17",
+          "51.250.0.0/16",
+          "77.88.0.0/18"
+        ],
+        "outboundTag": "direct"
+      },
+      {
+        "ruleTag": "Refilter and global services",
+        "domain": [
+          "ext:refilter-geosite.dat:refilter",
+          "domain:duolingo.com",
+          "domain:twimg.com",
+          "domain:capcut.com",
+          "domain:chatgpt.com",
+          "domain:claude.ai",
+          "domain:anthropic.com",
+          "domain:notebooklm.google",
+          "domain:gmail.com",
+          "domain:google.com",
+          "domain:googleapis.com",
+          "domain:gstatic.com",
+          "domain:googleusercontent.com"
+        ],
+        "balancerTag": "proxy"
+      },
+      {
+        "ruleTag": "Viber ports",
+        "port": "4244,7985,5242-5243",
+        "balancerTag": "proxy"
+      },
+      {
+        "ruleTag": "Refilter IPs",
+        "ip": [
+          "ext:refilter-geoip.dat:refilter"
+        ],
+        "balancerTag": "proxy"
+      },
+      {
+        "ruleTag": "Default direct",
+        "ip": [
+          "0.0.0.0/0",
+          "::/0"
+        ],
+        "outboundTag": "direct"
+      }
+    ]
+  }
+}

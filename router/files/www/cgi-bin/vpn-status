@@ -1,0 +1,35 @@
+#!/bin/sh
+STATUS_JSON="/tmp/vpn-watchdog/status.json"
+ACTION=""
+
+case "$QUERY_STRING" in
+    *action=check*) ACTION="check" ;;
+    *action=restart*) ACTION="restart" ;;
+    *action=killswitch_on*) ACTION="killswitch_on" ;;
+    *action=killswitch_off*) ACTION="killswitch_off" ;;
+    *action=debug_on*) ACTION="debug_on" ;;
+    *action=debug_off*) ACTION="debug_off" ;;
+    *action=use_primary*) ACTION="use_primary" ;;
+    *action=use_backup*) ACTION="use_backup" ;;
+esac
+
+if [ "$REQUEST_METHOD" = "POST" ]; then
+    case "$ACTION" in
+        check) /usr/bin/vpn-watchdog.sh --check-only >/dev/null 2>&1 ;;
+        restart) /usr/bin/vpn-watchdog.sh --restart "Ручной перезапуск из веб-статуса" >/dev/null 2>&1 ;;
+        killswitch_on) /usr/bin/vpn-watchdog.sh --killswitch-on >/dev/null 2>&1 ;;
+        killswitch_off) /usr/bin/vpn-watchdog.sh --killswitch-off >/dev/null 2>&1 ;;
+        debug_on) /usr/bin/vpn-watchdog.sh --debug-on >/dev/null 2>&1 ;;
+        debug_off) /usr/bin/vpn-watchdog.sh --debug-off >/dev/null 2>&1 ;;
+        use_primary) /usr/bin/vpn-watchdog.sh --use-primary >/dev/null 2>&1 ;;
+        use_backup) /usr/bin/vpn-watchdog.sh --use-backup >/dev/null 2>&1 ;;
+    esac
+fi
+
+printf 'Content-Type: application/json; charset=utf-8\r\n'
+printf 'Cache-Control: no-store\r\n\r\n'
+if [ -f "$STATUS_JSON" ]; then
+    cat "$STATUS_JSON"
+else
+    printf '{"status":"unknown","events":[]}\n'
+fi

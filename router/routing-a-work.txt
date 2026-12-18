@@ -1,0 +1,48 @@
+default: direct
+# Re:filter (заблокированные домены и IP)
+ip(geoip:refilter)->proxy
+domain(ext:"LoyalsoldierSite.dat:refilter")->proxy
+# Порты Viber
+port(4244, 7985, 5242-5243)->proxy
+
+# Российские сервисы и ТВ напрямую
+domain(domain:yandex.net)->direct
+domain(domain:yandex.ru)->direct
+domain(domain:yandexcloud.net)->direct
+domain(domain:yandex.cloud)->direct
+domain(domain:yastatic.net)->direct
+ip(84.201.128.0/17)->direct
+ip(51.250.0.0/16)->direct
+ip(77.88.0.0/18)->direct
+domain(domain:max.ru)->direct
+domain(domain:rutube.ru)->direct
+domain(domain:vkvideo.ru)->direct
+domain(domain:rt.ru)->direct
+domain(domain:ra.cloud.rt.ru)->direct
+
+# Повседневные и AI / Dev сервисы через VPN
+domain(domain:duolingo.com)->proxy
+domain(domain:twimg.com)->proxy
+domain(domain:capcut.com)->proxy
+domain(domain:chatgpt.com)->proxy
+domain(domain:openai.com)->proxy
+domain(domain:claude.ai)->proxy
+domain(domain:anthropic.com)->proxy
+domain(domain:notebooklm.google)->proxy
+domain(domain:gmail.com)->proxy
+domain(domain:google.com)->proxy
+domain(domain:googleapis.com)->proxy
+domain(domain:gstatic.com)->proxy
+domain(domain:googleusercontent.com)->proxy
+domain(domain:github.com)->proxy
+domain(domain:docker.com)->proxy
+domain(domain:docker.io)->proxy
+domain(domain:cursor.com)->proxy
+domain(domain:cursor.sh)->proxy
+domain(domain:slack.com)->proxy
+domain(domain:slackdns.com)->proxy
+domain(domain:ngrok.com)->proxy
+domain(domain:ngrok-agent.com)->proxy
+domain(domain:elevenlabs.io)->proxy
+domain(domain:vercel.com)->proxy
+domain(domain:npmjs.org)->proxy

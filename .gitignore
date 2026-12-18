@@ -1,0 +1,14 @@
+# Secrets, credentials and generated artifacts — NEVER commit!
+secrets/
+*.env
+!*.example.env
+out/
+hub/out/
+*.zip
+*.tar.gz
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+*.pyc
+.DS_Store
